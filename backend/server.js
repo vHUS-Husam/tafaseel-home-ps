@@ -28,7 +28,7 @@ import { notFound, errorHandler } from './middleware/error.js';
 
 dotenv.config();
 
-const __filename = fileURLToURL(import.meta.url);
+const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
