@@ -32,7 +32,15 @@ const AdminOrders = () => {
         <h1 className="text-3xl font-bold text-gray-800 mb-8">الطلبات</h1>
         <div className="bg-white rounded-2xl shadow-md overflow-hidden">
           <table className="w-full">
-            <thead className="bg-gray-50"><tr><th className="px-6 py-4 text-right text-sm font-medium text-gray-500">رقم الطلب</th><th className="px-6 py-4 text-right text-sm font-medium text-gray-500">العميل</th><th className="px-6 py-4 text-right text-sm font-medium text-gray-500">المبلغ</th><th className="px-6 py-4 text-right text-sm font-medium text-gray-500">الحالة</th><th className="px-6 py-4 text-right text-sm font-medium text-gray-500">تاريخ الطلب</th></tr></thead>
+            <thead className="bg-gray-50">
+              <tr>
+                <th className="px-6 py-4 text-right text-sm font-medium text-gray-500">رقم الطلب</th>
+                <th className="px-6 py-4 text-right text-sm font-medium text-gray-500">العميل</th>
+                <th className="px-6 py-4 text-right text-sm font-medium text-gray-500">المبلغ</th>
+                <th className="px-6 py-4 text-right text-sm font-medium text-gray-500">الحالة</th>
+                <th className="px-6 py-4 text-right text-sm font-medium text-gray-500">التاريخ</th>
+              </tr>
+            </thead>
             <tbody className="divide-y divide-gray-100">
               {orders.map((order) => (
                 <tr key={order._id}>
@@ -54,4 +62,5 @@ const AdminOrders = () => {
     </div>
   );
 };
+
 export default AdminOrders;

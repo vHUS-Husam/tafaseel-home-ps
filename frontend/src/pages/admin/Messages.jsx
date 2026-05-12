@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { messageAPI } from '../../services/api';
-import { Mail, Trash2, Eye } from 'lucide-react';
+import { Mail, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const AdminMessages = () => {
@@ -28,12 +28,17 @@ const AdminMessages = () => {
             <div key={msg._id} className={`bg-white rounded-2xl shadow-md p-6 ${!msg.isRead ? 'border-r-4 border-primary-500' : ''}`}>
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center"><Mail size={18} className="text-primary-600" /></div>
-                  <div><h3 className="font-bold text-gray-800">{msg.name}</h3><p className="text-sm text-gray-500">{msg.email}</p></div>
+                  <div className="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
+                    <Mail size={18} className="text-primary-600" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-gray-800">{msg.name}</h3>
+                    <p className="text-sm text-gray-500">{msg.email}</p>
+                  </div>
                 </div>
-                <div className="flex gap-2">
-                  <button onClick={() => handleDelete(msg._id)} className="p-2 text-red-500 hover:bg-red-50 rounded-lg"><Trash2 size={16} /></button>
-                </div>
+                <button onClick={() => handleDelete(msg._id)} className="p-2 text-red-500 hover:bg-red-50 rounded-lg">
+                  <Trash2 size={18} />
+                </button>
               </div>
               <h4 className="font-medium text-primary-700 mb-2">{msg.subject}</h4>
               <p className="text-gray-600">{msg.message}</p>
@@ -45,4 +50,5 @@ const AdminMessages = () => {
     </div>
   );
 };
+
 export default AdminMessages;

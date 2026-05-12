@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { userAPI } from '../../services/api';
-import { Users, Shield, UserCheck, UserX } from 'lucide-react';
+import { Users, UserCheck, UserX } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const AdminUsers = () => {
@@ -29,7 +29,15 @@ const AdminUsers = () => {
         <h1 className="text-3xl font-bold text-gray-800 mb-8">المستخدمين</h1>
         <div className="bg-white rounded-2xl shadow-md overflow-hidden">
           <table className="w-full">
-            <thead className="bg-gray-50"><tr><th className="px-6 py-4 text-right text-sm font-medium text-gray-500">المستخدم</th><th className="px-6 py-4 text-right text-sm font-medium text-gray-500">البريد</th><th className="px-6 py-4 text-right text-sm font-medium text-gray-500">الدور</th><th className="px-6 py-4 text-right text-sm font-medium text-gray-500">الحالة</th><th className="px-6 py-4 text-right text-sm font-medium text-gray-500">إجراءات</th></tr></thead>
+            <thead className="bg-gray-50">
+              <tr>
+                <th className="px-6 py-4 text-right text-sm font-medium text-gray-500">المستخدم</th>
+                <th className="px-6 py-4 text-right text-sm font-medium text-gray-500">البريد</th>
+                <th className="px-6 py-4 text-right text-sm font-medium text-gray-500">الدور</th>
+                <th className="px-6 py-4 text-right text-sm font-medium text-gray-500">الحالة</th>
+                <th className="px-6 py-4 text-right text-sm font-medium text-gray-500">إجراءات</th>
+              </tr>
+            </thead>
             <tbody className="divide-y divide-gray-100">
               {users.map((user) => (
                 <tr key={user._id}>
@@ -42,8 +50,16 @@ const AdminUsers = () => {
                       <option value="admin">مدير</option>
                     </select>
                   </td>
-                  <td className="px-6 py-4"><span className={`px-2 py-1 rounded-full text-xs ${user.isActive ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>{user.isActive ? 'نشط' : 'معطل'}</span></td>
-                  <td className="px-6 py-4"><button onClick={() => toggleStatus(user._id)} className="p-2 text-gray-500 hover:bg-gray-100 rounded-lg">{user.isActive ? <UserX size={16} /> : <UserCheck size={16} />}</button></td>
+                  <td className="px-6 py-4">
+                    <span className={`px-2 py-1 rounded-full text-xs ${user.isActive ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                      {user.isActive ? 'نشط' : 'معطل'}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4">
+                    <button onClick={() => toggleStatus(user._id)} className="p-2 text-gray-500 hover:bg-gray-100 rounded-lg">
+                      {user.isActive ? <UserX size={16} /> : <UserCheck size={16} />}
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -53,4 +69,5 @@ const AdminUsers = () => {
     </div>
   );
 };
+
 export default AdminUsers;

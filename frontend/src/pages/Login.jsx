@@ -39,7 +39,7 @@ const Login = () => {
               <span className="text-white font-bold text-2xl">ت</span>
             </div>
             <h1 className="text-2xl font-bold text-primary-800">تسجيل الدخول</h1>
-            <p className="text-gray-500 mt-2">أهلاً بك مجدداً في تفاصيل هوم</p>
+            <p className="text-gray-500 mt-2">أهلاً بك في تفاصيل هوم</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
